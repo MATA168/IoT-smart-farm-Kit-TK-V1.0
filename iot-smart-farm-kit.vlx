@@ -1,0 +1,4354 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-12-17T02:14:47.693Z",
+  "name": "iot-smart-farm-kit",
+  "boards": [
+    {
+      "id": "esp32",
+      "boardKind": "esp32",
+      "x": 19.18517732617407,
+      "y": 70.9856700288222,
+      "activeFileGroupId": "group-esp32",
+      "languageMode": "arduino",
+      "serialBaudRate": 0
+    },
+    {
+      "id": "esp32-2",
+      "boardKind": "esp32",
+      "x": -1199.947076345514,
+      "y": 70.43026588729714,
+      "activeFileGroupId": "group-esp32-2",
+      "languageMode": "arduino",
+      "serialBaudRate": 0
+    },
+    {
+      "id": "raspberry-pi-4",
+      "boardKind": "raspberry-pi-4",
+      "x": 568.1335771794405,
+      "y": 56.52635073964532,
+      "activeFileGroupId": "group-raspberry-pi-4",
+      "languageMode": "arduino",
+      "serialBaudRate": 0
+    }
+  ],
+  "fileGroups": {
+    "group-esp32": [
+      {
+        "name": "sketch.ino",
+        "content": "// ESP32 Blink LED\n// Blinks the built-in LED (GPIO2) and an external LED (GPIO4)\n\n\n#define LED_BUILTIN_PIN 2   // Built-in blue LED on ESP32 DevKit\n#define LED_EXT_PIN     4   // External red LED\n\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_BUILTIN_PIN, OUTPUT);\n  pinMode(LED_EXT_PIN, OUTPUT);\n  Serial.println(\"ESP32 Blink ready!\");\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN_PIN, HIGH);\n  digitalWrite(LED_EXT_PIN, HIGH);\n  Serial.println(\"LED ON\");\n  delay(500);\n\n  digitalWrite(LED_BUILTIN_PIN, LOW);\n  digitalWrite(LED_EXT_PIN, LOW);\n  Serial.println(\"LED OFF\");\n  delay(500);\n}"
+      }
+    ],
+    "group-esp32-2": [
+      {
+        "name": "sketch.ino",
+        "content": "// ESP32 Blink LED\n// Blinks the built-in LED (GPIO2) and an external LED (GPIO4)\n\n\n#define LED_BUILTIN_PIN 2   // Built-in blue LED on ESP32 DevKit\n#define LED_EXT_PIN     4   // External red LED\n\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_BUILTIN_PIN, OUTPUT);\n  pinMode(LED_EXT_PIN, OUTPUT);\n  Serial.println(\"ESP32 Blink ready!\");\n}\n\nvoid loop() {\n  digitalWrite(LED_BUILTIN_PIN, HIGH);\n  digitalWrite(LED_EXT_PIN, HIGH);\n  Serial.println(\"LED ON\");\n  delay(500);\n\n  digitalWrite(LED_BUILTIN_PIN, LOW);\n  digitalWrite(LED_EXT_PIN, LOW);\n  Serial.println(\"LED OFF\");\n  delay(500);\n}"
+      }
+    ],
+    "group-raspberry-pi-4": [
+      {
+        "name": "script.py",
+        "content": "import RPi.GPIO as GPIO\nimport time\n\nLED_PIN = 17\n\nGPIO.setmode(GPIO.BCM)\nGPIO.setup(LED_PIN, GPIO.OUT)\n\ntry:\n    while True:\n        GPIO.output(LED_PIN, GPIO.HIGH)\n        time.sleep(1)\n        GPIO.output(LED_PIN, GPIO.LOW)\n        time.sleep(1)\nexcept KeyboardInterrupt:\n    GPIO.cleanup()\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "pro_bts7960_1797407763779_anmx2d7nf",
+      "metadataId": "pro-bts7960",
+      "x": 86.38409562004384,
+      "y": 782.6760336283747,
+      "properties": {}
+    },
+    {
+      "id": "power_supply_1797407990734_stkhosl39",
+      "metadataId": "power-supply",
+      "x": -462.3385458303854,
+      "y": 993.0582772460143,
+      "properties": {
+        "mode": "dc",
+        "voltage": 5,
+        "frequency": 50,
+        "currentLimit": "2",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "power_supply_1797408028716_n1dc5k3l4",
+      "metadataId": "power-supply",
+      "x": -316.85514520362926,
+      "y": 1262.7966459304594,
+      "properties": {
+        "mode": "dc",
+        "voltage": "12",
+        "frequency": 50,
+        "currentLimit": "10",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "power_supply_1797408067859_1yx1nabpv",
+      "metadataId": "power-supply",
+      "x": -585.4810476919552,
+      "y": 993.5590481462636,
+      "properties": {
+        "mode": "dc",
+        "voltage": "24",
+        "frequency": 50,
+        "currentLimit": "10",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "pro_ssr_1797408177825_c5blw0iud",
+      "metadataId": "pro-ssr",
+      "x": -745.295270267702,
+      "y": 1383.4633029816603,
+      "properties": {}
+    },
+    {
+      "id": "grove_micro_switch_1797408523848_de1jyr7su",
+      "metadataId": "grove-micro-switch",
+      "x": 427.5654540253505,
+      "y": 814.5561463439122,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "grove_micro_switch_1797408531337_z1v6zdeod",
+      "metadataId": "grove-micro-switch",
+      "x": 275.09663172791574,
+      "y": 812.884555633733,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "lcd1602_i2c_1797408641526_v2t5y5why",
+      "metadataId": "lcd1602-i2c",
+      "x": -2024.859490574648,
+      "y": -69.22147155376175,
+      "properties": {
+        "i2cAddress": "0x27",
+        "pins": "i2c",
+        "background": "green",
+        "color": "black",
+        "backlight": true
+      }
+    },
+    {
+      "id": "membrane_keypad_1797408749259_advwhnbry",
+      "metadataId": "membrane-keypad",
+      "x": -1998.6079760236414,
+      "y": 199.22969211910052,
+      "properties": {
+        "columns": "4",
+        "connector": false,
+        "keys": [
+          "1",
+          "2",
+          "3",
+          "A",
+          "4",
+          "5",
+          "6",
+          "B",
+          "7",
+          "8",
+          "9",
+          "C",
+          "*",
+          "0",
+          "#",
+          "D"
+        ]
+      }
+    },
+    {
+      "id": "pro_ili9488_1797409420725_sg53bqkuy",
+      "metadataId": "pro-ili9488",
+      "x": 620.2977848574325,
+      "y": -474.9053496795784,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "grove_green_led_1797409652878_85dg7hu6t",
+      "metadataId": "grove-green-led",
+      "x": -2017.2642089242668,
+      "y": -367.8600431177858,
+      "properties": {}
+    },
+    {
+      "id": "grove_led_pack_1797409672570_q0u8kjnhe",
+      "metadataId": "grove-led-pack",
+      "x": -1862.0382205946735,
+      "y": -365.15665890158164,
+      "properties": {}
+    },
+    {
+      "id": "breadboard_mini_1797410907483_gbarg963r",
+      "metadataId": "breadboard-mini",
+      "x": -635.4143891664335,
+      "y": -100.85358263774901,
+      "properties": {}
+    },
+    {
+      "id": "breadboard_1797410979374_j3ymttygt",
+      "metadataId": "breadboard",
+      "x": -861.7248441905372,
+      "y": 403.2819130599676,
+      "properties": {
+        "rotation": 0
+      }
+    },
+    {
+      "id": "grove_relay_1797414677033_zp1n81nve",
+      "metadataId": "grove-relay",
+      "x": -1069.9084328114723,
+      "y": 936.1294148101018,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "grove_relay_1797414736004_76dmbbpur",
+      "metadataId": "grove-relay",
+      "x": -640.5142300621803,
+      "y": 943.4954482515745,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "grove_relay_1797414748783_r5313f12e",
+      "metadataId": "grove-relay",
+      "x": -513.1450229385973,
+      "y": 924.1379871632986,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "grove_sht31_1797415635425_aqmmptwk0",
+      "metadataId": "grove-sht31",
+      "x": -1329.5036856118647,
+      "y": -750.1477976606931,
+      "properties": {
+        "temperature": 25,
+        "humidity": 50,
+        "addr45": 0
+      }
+    },
+    {
+      "id": "pro_bh1750_1797415842283_ju40ziae6",
+      "metadataId": "pro-bh1750",
+      "x": -573.7758336883252,
+      "y": -757.7691871476117,
+      "properties": {
+        "lux": 300
+      }
+    },
+    {
+      "id": "dfr_soil_resistive_1797415801627_usox89tgy",
+      "metadataId": "dfr-soil-resistive",
+      "x": -39.78054589597813,
+      "y": -749.9598698773489,
+      "properties": {
+        "moisture": 40,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "power_supply_1797407949559_osq0u3luz",
+      "metadataId": "power-supply",
+      "x": -971.4002695823003,
+      "y": 852.0307408499762,
+      "properties": {
+        "mode": "dc",
+        "voltage": "12",
+        "frequency": 50,
+        "currentLimit": "30",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "power_supply_1797421825335_au7xtcxt6",
+      "metadataId": "power-supply",
+      "x": -724.6963747578122,
+      "y": 992.8861535353933,
+      "properties": {
+        "mode": "dc",
+        "voltage": 5,
+        "frequency": 50,
+        "currentLimit": "2"
+      }
+    },
+    {
+      "id": "grove_relay_1797414662941_759gdrbzp",
+      "metadataId": "grove-relay",
+      "x": -920.0039864762294,
+      "y": 936.9806078128747,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "power_supply_1797422172702_isibufouz",
+      "metadataId": "power-supply",
+      "x": -723.1610458858294,
+      "y": 1143.3686154054344,
+      "properties": {
+        "mode": "ac",
+        "voltage": "220",
+        "frequency": 50,
+        "currentLimit": "5"
+      }
+    },
+    {
+      "id": "grove_relay_1797414723328_4dqmk6n1p",
+      "metadataId": "grove-relay",
+      "x": -778.0346718582367,
+      "y": 940.9596943335415,
+      "properties": {
+        "rotation": 90
+      }
+    },
+    {
+      "id": "led_1797423517869_beje0pvf4",
+      "metadataId": "led",
+      "x": -1460.4582286803306,
+      "y": 838.5874790107098,
+      "properties": {
+        "value": false,
+        "brightness": 1,
+        "color": "red",
+        "lightColor": null,
+        "label": "",
+        "flip": false
+      }
+    },
+    {
+      "id": "power_supply_1797426498542_4bb382n1i",
+      "metadataId": "power-supply",
+      "x": 92.07847336380512,
+      "y": 656.5169399805342,
+      "properties": {
+        "mode": "dc",
+        "voltage": "12",
+        "frequency": 50,
+        "currentLimit": "10"
+      }
+    },
+    {
+      "id": "resistor_330_1797469112952_1mu2xcsx1",
+      "metadataId": "resistor-330",
+      "x": -1689.601562013664,
+      "y": 845.4874790107098,
+      "properties": {
+        "value": "330",
+        "power": "0.25",
+        "rotation": 270
+      }
+    },
+    {
+      "id": "slide_switch_1797472567480_81lrxcypc",
+      "metadataId": "slide-switch",
+      "x": -140.70076189926928,
+      "y": -103.74946489442621,
+      "properties": {
+        "value": 1
+      }
+    },
+    {
+      "id": "slide_switch_1797472748529_kkohm8bv7",
+      "metadataId": "slide-switch",
+      "x": -866.1437977079211,
+      "y": 64.17221329672657,
+      "properties": {
+        "value": 1
+      }
+    },
+    {
+      "id": "breadboard_1797417627498_4kl4u8x8c",
+      "metadataId": "breadboard",
+      "x": -1757.4182286803307,
+      "y": 832.5874790107098,
+      "properties": {
+        "rotation": 90
+      }
+    }
+  ],
+  "wires": [
+    {
+      "waypoints": [],
+      "id": "wire-1797410021596",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "VIN",
+        "x": 25.18517732617407,
+        "y": 277.9856700288222
+      },
+      "end": {
+        "componentId": "esp32",
+        "pinName": "VIN",
+        "x": 25.18517732617407,
+        "y": 277.9856700288222
+      },
+      "color": "#cc0000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797410605859",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "GND",
+        "x": 25.18517732617407,
+        "y": 264.9856700288222
+      },
+      "end": {
+        "componentId": "esp32",
+        "pinName": "GND",
+        "x": 25.18517732617407,
+        "y": 264.9856700288222
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797410766709",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "VIN",
+        "x": 25.18517732617407,
+        "y": 277.9856700288222
+      },
+      "end": {
+        "componentId": "esp32",
+        "pinName": "VIN",
+        "x": 25.18517732617407,
+        "y": 277.9856700288222
+      },
+      "color": "#cc0000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1297.1179795624255,
+          "y": -606.6477976606931
+        },
+        {
+          "x": -1297.1179795624255,
+          "y": -126.44125258388603
+        },
+        {
+          "x": -585.334027624345,
+          "y": -126.44125258388603
+        },
+        {
+          "x": -584.8543891664335,
+          "y": -217.65350471882763
+        }
+      ],
+      "id": "wire-1797416061086",
+      "start": {
+        "componentId": "grove_sht31_1797415635425_aqmmptwk0",
+        "pinName": "GND",
+        "x": -1299.5036856118647,
+        "y": -606.6477976606931
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4t.a",
+        "x": -584.8543891664335,
+        "y": -68.37358263774902
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1288.5036856118647,
+          "y": -141.55192590079085
+        },
+        {
+          "x": -500.3334855451763,
+          "y": -141.55192590079085
+        },
+        {
+          "x": -500.3334855451763,
+          "y": -68.37358263774902
+        }
+      ],
+      "id": "wire-1797416215929",
+      "start": {
+        "componentId": "grove_sht31_1797415635425_aqmmptwk0",
+        "pinName": "VCC",
+        "x": -1288.5036856118647,
+        "y": -606.6477976606931
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "13t.a",
+        "x": -498.4543891664335,
+        "y": -68.37358263774902
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -556.5342400290076,
+          "y": -685.7691871476117
+        },
+        {
+          "x": -556.5342400290076,
+          "y": -256.9599255144827
+        },
+        {
+          "x": -474.60959689893673,
+          "y": -256.9599255144827
+        },
+        {
+          "x": -474.60959689893673,
+          "y": -58.773582637749016
+        }
+      ],
+      "id": "wire-1797416233667",
+      "start": {
+        "componentId": "pro_bh1750_1797415842283_ju40ziae6",
+        "pinName": "VCC",
+        "x": -553.7758336883252,
+        "y": -685.7691871476117
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "13t.b",
+        "x": -498.4543891664335,
+        "y": -58.773582637749016
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1277.5036856118647,
+          "y": -2.2013081753662576
+        },
+        {
+          "x": -585.334027624345,
+          "y": -2.2013081753662576
+        }
+      ],
+      "id": "wire-1797416323384",
+      "start": {
+        "componentId": "grove_sht31_1797415635425_aqmmptwk0",
+        "pinName": "SDA",
+        "x": -1277.5036856118647,
+        "y": -606.6477976606931
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4b.f",
+        "x": -584.8543891664335,
+        "y": -1.173582637749007
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -523.7545229787577,
+          "y": -685.7691871476117
+        },
+        {
+          "x": -523.7545229787577,
+          "y": -275.5769894840515
+        },
+        {
+          "x": -662.9335672500916,
+          "y": -275.5769894840515
+        },
+        {
+          "x": -662.9335672500916,
+          "y": 10.183191577164257
+        },
+        {
+          "x": -584.8543891664335,
+          "y": 10.183191577164257
+        }
+      ],
+      "id": "wire-1797416360830",
+      "start": {
+        "componentId": "pro_bh1750_1797415842283_ju40ziae6",
+        "pinName": "SDA",
+        "x": -524.9758336883252,
+        "y": -685.7691871476117
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4b.g",
+        "x": -584.8543891664335,
+        "y": 8.426417362250973
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -87.60501045427831,
+          "y": -698.3598698773488
+        },
+        {
+          "x": -87.60501045427831,
+          "y": -158.9084460572509
+        },
+        {
+          "x": -551.2156286411705,
+          "y": -158.9084460572509
+        },
+        {
+          "x": -551.2156286411705,
+          "y": -49.17358263774902
+        }
+      ],
+      "id": "wire-1797416137993",
+      "start": {
+        "componentId": "dfr_soil_resistive_1797415801627_usox89tgy",
+        "pinName": "GND",
+        "x": -25.180545895978128,
+        "y": -698.3598698773488
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4t.c",
+        "x": -584.8543891664335,
+        "y": -49.17358263774902
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -107.44088542903933,
+          "y": -705.9598698773489
+        },
+        {
+          "x": -107.44088542903933,
+          "y": -179.33560647261694
+        },
+        {
+          "x": -450.5946948652507,
+          "y": -179.33560647261694
+        },
+        {
+          "x": -450.5946948652507,
+          "y": -49.17358263774902
+        }
+      ],
+      "id": "wire-1797416257828",
+      "start": {
+        "componentId": "dfr_soil_resistive_1797415801627_usox89tgy",
+        "pinName": "VCC",
+        "x": -25.180545895978128,
+        "y": -705.9598698773489
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "13t.c",
+        "x": -498.4543891664335,
+        "y": -49.17358263774902
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -25.180545895978128,
+          "y": -718.8080064416389
+        },
+        {
+          "x": -125.48844122854932,
+          "y": -718.8080064416389
+        },
+        {
+          "x": -125.48844122854932,
+          "y": -196.2524880309654
+        },
+        {
+          "x": -419.42592033455315,
+          "y": -196.2524880309654
+        },
+        {
+          "x": -419.42592033455315,
+          "y": -1.173582637749007
+        }
+      ],
+      "id": "wire-1797416415303",
+      "start": {
+        "componentId": "dfr_soil_resistive_1797415801627_usox89tgy",
+        "pinName": "AOUT",
+        "x": -25.180545895978128,
+        "y": -713.5598698773489
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "15b.f",
+        "x": -479.2543891664335,
+        "y": -1.173582637749007
+      },
+      "color": "#FF8C00",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1265.8610012776824,
+          "y": -606.6477976606931
+        },
+        {
+          "x": -1265.8610012776824,
+          "y": -20.368538694273944
+        },
+        {
+          "x": -537.334027624345,
+          "y": -20.368538694273944
+        }
+      ],
+      "id": "wire-1797416672254",
+      "start": {
+        "componentId": "grove_sht31_1797415635425_aqmmptwk0",
+        "pinName": "SCL",
+        "x": -1266.5036856118647,
+        "y": -606.6477976606931
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "9b.f",
+        "x": -536.8543891664335,
+        "y": -1.173582637749007
+      },
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -544.1758336883252,
+          "y": -179.33560647261694
+        },
+        {
+          "x": -567.7820380365307,
+          "y": -179.33560647261694
+        },
+        {
+          "x": -567.7820380365307,
+          "y": -58.773582637749016
+        }
+      ],
+      "id": "wire-1797416111303",
+      "start": {
+        "componentId": "pro_bh1750_1797415842283_ju40ziae6",
+        "pinName": "GND",
+        "x": -544.1758336883252,
+        "y": -685.7691871476117
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4t.b",
+        "x": -584.8543891664335,
+        "y": -58.773582637749016
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -534.5758336883251,
+          "y": -295.2947784591732
+        },
+        {
+          "x": -678.0658517638457,
+          "y": -295.2947784591732
+        },
+        {
+          "x": -678.0658517638457,
+          "y": -108.97756107264408
+        },
+        {
+          "x": -523.7545229787577,
+          "y": -108.97756107264408
+        },
+        {
+          "x": -523.7545229787577,
+          "y": 8.426417362250973
+        }
+      ],
+      "id": "wire-1797416751711",
+      "start": {
+        "componentId": "pro_bh1750_1797415842283_ju40ziae6",
+        "pinName": "SCL",
+        "x": -534.5758336883251,
+        "y": -685.7691871476117
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "9b.g",
+        "x": -536.8543891664335,
+        "y": 8.426417362250973
+      },
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797416777802",
+      "start": {
+        "componentId": "pro_bh1750_1797415842283_ju40ziae6",
+        "pinName": "SDA",
+        "x": -524.9758336883252,
+        "y": -685.7691871476117
+      },
+      "end": {
+        "componentId": "pro_bh1750_1797415842283_ju40ziae6",
+        "pinName": "SCL",
+        "x": -534.5758336883251,
+        "y": -685.7691871476117
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797416863668",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "3V3",
+        "x": 153.18517732617408,
+        "y": 277.9856700288222
+      },
+      "end": {
+        "componentId": "esp32",
+        "pinName": "3V3",
+        "x": 153.18517732617408,
+        "y": 277.9856700288222
+      },
+      "color": "#cc0000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": 183.4046286031445,
+          "y": 264.9856700288222
+        },
+        {
+          "x": 183.4046286031445,
+          "y": -10.47181627411539
+        },
+        {
+          "x": -567.7820380365307,
+          "y": -10.47181627411539
+        },
+        {
+          "x": -567.7820380365307,
+          "y": -39.57358263774901
+        }
+      ],
+      "id": "wire-1797416928133",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "GND2",
+        "x": 153.18517732617408,
+        "y": 264.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4t.d",
+        "x": -584.8543891664335,
+        "y": -39.57358263774901
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -645.4138010468859,
+          "y": 18.02641736225098
+        },
+        {
+          "x": -645.4138010468859,
+          "y": 54.523397532495615
+        },
+        {
+          "x": 197.92715254733926,
+          "y": 54.523397532495615
+        },
+        {
+          "x": 197.92715254733926,
+          "y": 150.27958584074312
+        },
+        {
+          "x": 153.18517732617408,
+          "y": 150.27958584074312
+        }
+      ],
+      "id": "wire-1797417058286",
+      "start": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4b.h",
+        "x": -584.8543891664335,
+        "y": 18.02641736225098
+      },
+      "end": {
+        "componentId": "esp32",
+        "pinName": "21",
+        "x": 153.18517732617408,
+        "y": 150.9856700288222
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 212.38409562004384,
+          "y": 112.9856700288222
+        },
+        {
+          "x": 212.38409562004384,
+          "y": 18.02641736225098
+        }
+      ],
+      "id": "wire-1797417108658",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "22",
+        "x": 153.18517732617408,
+        "y": 112.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "9b.h",
+        "x": -536.8543891664335,
+        "y": 18.02641736225098
+      },
+      "color": "#FF8C00",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -8.984052371634979,
+          "y": 137.9856700288222
+        },
+        {
+          "x": -8.984052371634979,
+          "y": 8.426417362250973
+        }
+      ],
+      "id": "wire-1797417204376",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "34",
+        "x": 25.18517732617407,
+        "y": 137.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "15b.g",
+        "x": -479.2543891664335,
+        "y": 8.426417362250973
+      },
+      "color": "#FF8C00",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 7.671158615714851,
+          "y": 277.9856700288222
+        },
+        {
+          "x": 7.671158615714851,
+          "y": 428.6878165367859
+        },
+        {
+          "x": -266.936749986545,
+          "y": 428.6878165367859
+        }
+      ],
+      "id": "wire-1797418702790",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "VIN",
+        "x": 25.18517732617407,
+        "y": 277.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.50",
+        "x": -265.1515108572039,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -4.526080176825892,
+          "y": 264.9856700288222
+        },
+        {
+          "x": -4.526080176825892,
+          "y": 419.0878165367859
+        },
+        {
+          "x": -266.936749986545,
+          "y": 419.0878165367859
+        }
+      ],
+      "id": "wire-1797418711612",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "GND",
+        "x": 25.18517732617407,
+        "y": 264.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.50",
+        "x": -265.1515108572039,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -801.355406083527,
+          "y": 795.6294148101018
+        },
+        {
+          "x": -830.9084328114723,
+          "y": 795.5429783838282
+        },
+        {
+          "x": -830.9084328114723,
+          "y": 741.0899772193599
+        },
+        {
+          "x": -324.5367499865449,
+          "y": 741.0899772193599
+        }
+      ],
+      "id": "wire-1797419431575",
+      "start": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "VCC",
+        "x": -830.9084328114723,
+        "y": 795.6294148101018
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.45",
+        "x": -322.7515108572038,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -404.3126517338876,
+          "y": 801.0123181681885
+        },
+        {
+          "x": -404.3126517338876,
+          "y": 770.1133832724796
+        },
+        {
+          "x": -287.62542983125456,
+          "y": 770.1133832724796
+        }
+      ],
+      "id": "wire-1797419483150",
+      "start": {
+        "componentId": "grove_relay_1797414736004_76dmbbpur",
+        "pinName": "VCC",
+        "x": -401.51423006218033,
+        "y": 802.9954482515745
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.48",
+        "x": -284.35151085720395,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -272.6906300995743,
+          "y": 802.7815647309122
+        },
+        {
+          "x": -272.6906300995743,
+          "y": 765.7345719099355
+        },
+        {
+          "x": -277.6604744608554,
+          "y": 765.7345719099355
+        },
+        {
+          "x": -277.6604744608554,
+          "y": 427.8640763825335
+        }
+      ],
+      "id": "wire-1797419606764",
+      "start": {
+        "componentId": "grove_relay_1797414748783_r5313f12e",
+        "pinName": "VCC",
+        "x": -274.1450229385973,
+        "y": 783.6379871632986
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.49",
+        "x": -274.7515108572038,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -136.67160025715825,
+          "y": 188.9856700288222
+        },
+        {
+          "x": -136.67160025715825,
+          "y": 633.0515363895429
+        },
+        {
+          "x": -852.9084328114723,
+          "y": 633.0515363895429
+        }
+      ],
+      "id": "wire-1797420095454",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "25",
+        "x": 25.18517732617407,
+        "y": 188.9856700288222
+      },
+      "end": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "SIG",
+        "x": -852.9084328114723,
+        "y": 795.6294148101018
+      },
+      "color": "#00FFFF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797420960571",
+      "start": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "COM",
+        "x": -822.5584328114722,
+        "y": 830.0994148101018
+      },
+      "end": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "COM",
+        "x": -822.5584328114722,
+        "y": 830.0994148101018
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -368.8019869828751,
+          "y": 1023.0582772460143
+        },
+        {
+          "x": -368.8019869828751,
+          "y": 949.0196026447559
+        },
+        {
+          "x": -450.04942684142037,
+          "y": 949.0196026447559
+        },
+        {
+          "x": -450.04942684142037,
+          "y": 837.4654482515746
+        }
+      ],
+      "id": "wire-1797421214298",
+      "start": {
+        "componentId": "power_supply_1797407990734_stkhosl39",
+        "pinName": "SIG",
+        "x": -376.3385458303854,
+        "y": 1023.0582772460143
+      },
+      "end": {
+        "componentId": "grove_relay_1797414736004_76dmbbpur",
+        "pinName": "NO",
+        "x": -406.4642300621804,
+        "y": 837.4654482515746
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -230.85514520362926,
+          "y": 1247.9954321155956
+        },
+        {
+          "x": -323.56885929634416,
+          "y": 1247.9954321155956
+        },
+        {
+          "x": -323.56885929634416,
+          "y": 835.8799744926913
+        }
+      ],
+      "id": "wire-1797421223609",
+      "start": {
+        "componentId": "power_supply_1797408028716_n1dc5k3l4",
+        "pinName": "SIG",
+        "x": -230.85514520362926,
+        "y": 1292.7966459304594
+      },
+      "end": {
+        "componentId": "grove_relay_1797414748783_r5313f12e",
+        "pinName": "NO",
+        "x": -279.09502293859737,
+        "y": 818.1079871632986
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797421017303",
+      "start": {
+        "componentId": "power_supply_1797407949559_osq0u3luz",
+        "pinName": "GND",
+        "x": -885.4002695823003,
+        "y": 906.0307408499762
+      },
+      "end": {
+        "componentId": "power_supply_1797407949559_osq0u3luz",
+        "pinName": "GND",
+        "x": -885.4002695823003,
+        "y": 906.0307408499762
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797421496996",
+      "start": {
+        "componentId": "power_supply_1797407949559_osq0u3luz",
+        "pinName": "SIG",
+        "x": -885.4002695823003,
+        "y": 882.0307408499762
+      },
+      "end": {
+        "componentId": "power_supply_1797407949559_osq0u3luz",
+        "pinName": "SIG",
+        "x": -885.4002695823003,
+        "y": 882.0307408499762
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -885.4002695823003,
+          "y": 830.0994148101018
+        }
+      ],
+      "id": "wire-1797421516053",
+      "start": {
+        "componentId": "power_supply_1797407949559_osq0u3luz",
+        "pinName": "SIG",
+        "x": -885.4002695823003,
+        "y": 882.0307408499762
+      },
+      "end": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "NO",
+        "x": -835.8584328114723,
+        "y": 830.0994148101018
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -674.499422328663,
+          "y": 794.1795485079017
+        },
+        {
+          "x": -674.499422328663,
+          "y": 750.7644459037331
+        },
+        {
+          "x": -306.8254298312545,
+          "y": 750.7644459037331
+        }
+      ],
+      "id": "wire-1797419447229",
+      "start": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "VCC",
+        "x": -681.0039864762294,
+        "y": 796.4806078128747
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.46",
+        "x": -303.5515108572039,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -119.9621487631212,
+          "y": 201.9856700288222
+        },
+        {
+          "x": -119.9621487631212,
+          "y": 578.2195879138442
+        },
+        {
+          "x": -152.64312843365047,
+          "y": 578.2195879138442
+        },
+        {
+          "x": -152.64312843365047,
+          "y": 653.3858411560615
+        },
+        {
+          "x": -697.351300007723,
+          "y": 653.3858411560615
+        }
+      ],
+      "id": "wire-1797421416018",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "26",
+        "x": 25.18517732617407,
+        "y": 201.9856700288222
+      },
+      "end": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "SIG",
+        "x": -703.0039864762294,
+        "y": 796.4806078128747
+      },
+      "color": "#00FFFF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797421646145",
+      "start": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "GND",
+        "x": -670.0039864762294,
+        "y": 796.4806078128747
+      },
+      "end": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "GND",
+        "x": -670.0039864762294,
+        "y": 796.4806078128747
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -662.9384416306218,
+          "y": 801.1743492657934
+        },
+        {
+          "x": -662.9384416306218,
+          "y": 719.8462348988651
+        },
+        {
+          "x": -353.5276480201583,
+          "y": 719.8462348988651
+        },
+        {
+          "x": -353.5276480201583,
+          "y": 409.24080501963533
+        },
+        {
+          "x": -305.336749986545,
+          "y": 409.24080501963533
+        }
+      ],
+      "id": "wire-1797421725721",
+      "start": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "GND",
+        "x": -670.0039864762294,
+        "y": 796.4806078128747
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.46",
+        "x": -303.5515108572039,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -631.159750741709,
+          "y": 1022.8861535353933
+        },
+        {
+          "x": -631.159750741709,
+          "y": 942.5047299799003
+        },
+        {
+          "x": -729.5391970910974,
+          "y": 942.5047299799003
+        },
+        {
+          "x": -729.5391970910974,
+          "y": 830.9506078128748
+        }
+      ],
+      "id": "wire-1797421870539",
+      "start": {
+        "componentId": "power_supply_1797421825335_au7xtcxt6",
+        "pinName": "SIG",
+        "x": -638.6963747578122,
+        "y": 1022.8861535353933
+      },
+      "end": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "NO",
+        "x": -685.9539864762295,
+        "y": 830.9506078128748
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -672.9918536544895,
+          "y": 832.1121015527646
+        },
+        {
+          "x": -672.9918536544895,
+          "y": 857.845389947228
+        },
+        {
+          "x": -746.1659592675484,
+          "y": 857.845389947228
+        },
+        {
+          "x": -746.1659592675484,
+          "y": 1399.1014727358859
+        },
+        {
+          "x": -719.295270267702,
+          "y": 1399.1014727358859
+        }
+      ],
+      "id": "wire-1797422023954",
+      "start": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "COM",
+        "x": -672.6539864762294,
+        "y": 830.9506078128748
+      },
+      "end": {
+        "componentId": "pro_ssr_1797408177825_c5blw0iud",
+        "pinName": "IN+",
+        "x": -719.295270267702,
+        "y": 1403.0633029816602
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -638.6963747578122,
+          "y": 1072.8391458409292
+        },
+        {
+          "x": -734.3485916629164,
+          "y": 1072.8391458409292
+        },
+        {
+          "x": -734.3485916629164,
+          "y": 1385.478730430225
+        },
+        {
+          "x": -696.8864098042742,
+          "y": 1385.478730430225
+        },
+        {
+          "x": -696.8864098042742,
+          "y": 1403.0633029816602
+        }
+      ],
+      "id": "wire-1797422054534",
+      "start": {
+        "componentId": "power_supply_1797421825335_au7xtcxt6",
+        "pinName": "GND",
+        "x": -638.6963747578122,
+        "y": 1046.8861535353933
+      },
+      "end": {
+        "componentId": "pro_ssr_1797408177825_c5blw0iud",
+        "pinName": "IN-",
+        "x": -695.295270267702,
+        "y": 1403.0633029816602
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -668.7169229764718,
+          "y": 1173.3686154054344
+        },
+        {
+          "x": -668.7169229764718,
+          "y": 1403.0633029816602
+        }
+      ],
+      "id": "wire-1797422204821",
+      "start": {
+        "componentId": "power_supply_1797422172702_isibufouz",
+        "pinName": "SIG",
+        "x": -637.1610458858294,
+        "y": 1173.3686154054344
+      },
+      "end": {
+        "componentId": "pro_ssr_1797408177825_c5blw0iud",
+        "pinName": "L1",
+        "x": -667.295270267702,
+        "y": 1403.0633029816602
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [],
+      "id": "wire-1797422304717",
+      "start": {
+        "componentId": "power_supply_1797408067859_1yx1nabpv",
+        "pinName": "SIG",
+        "x": -499.48104769195515,
+        "y": 1023.5590481462636
+      },
+      "end": {
+        "componentId": "power_supply_1797408067859_1yx1nabpv",
+        "pinName": "SIG",
+        "x": -499.48104769195515,
+        "y": 1023.5590481462636
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -527.5109450020532,
+          "y": 802.1476769052721
+        },
+        {
+          "x": -527.5109450020532,
+          "y": 788.0632323390329
+        },
+        {
+          "x": -531.0484180258941,
+          "y": 788.0632323390329
+        },
+        {
+          "x": -527.5109450020532,
+          "y": 797.5527305602519
+        },
+        {
+          "x": -527.5109450020532,
+          "y": 711.7945438736756
+        },
+        {
+          "x": -365.94546293657027,
+          "y": 711.7945438736756
+        },
+        {
+          "x": -365.94546293657027,
+          "y": 396.5921098423943
+        },
+        {
+          "x": -295.73674998654496,
+          "y": 396.5921098423943
+        }
+      ],
+      "id": "wire-1797419701089",
+      "start": {
+        "componentId": "grove_relay_1797414723328_4dqmk6n1p",
+        "pinName": "GND",
+        "x": -528.0346718582367,
+        "y": 800.4596943335415
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.47",
+        "x": -293.95151085720386,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -536.9348165685182,
+          "y": 788.0632323390329
+        },
+        {
+          "x": -537.334027624345,
+          "y": 797.5527305602519
+        },
+        {
+          "x": -537.334027624345,
+          "y": 760.4389145881064
+        },
+        {
+          "x": -295.73674998654496,
+          "y": 760.4389145881064
+        }
+      ],
+      "id": "wire-1797419465221",
+      "start": {
+        "componentId": "grove_relay_1797414723328_4dqmk6n1p",
+        "pinName": "VCC",
+        "x": -539.0346718582367,
+        "y": 800.4596943335415
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.47",
+        "x": -293.95151085720386,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -114.58914698399077,
+          "y": 620.8215048092057
+        },
+        {
+          "x": -221.31218929636455,
+          "y": 620.8215048092057
+        },
+        {
+          "x": -221.31218929636455,
+          "y": 376.43577712632185
+        },
+        {
+          "x": -278.42946767339157,
+          "y": 376.43577712632185
+        },
+        {
+          "x": -278.42946767339157,
+          "y": 418.2640763825335
+        }
+      ],
+      "id": "wire-1797419786944",
+      "start": {
+        "componentId": "grove_relay_1797414748783_r5313f12e",
+        "pinName": "GND",
+        "x": -263.1450229385973,
+        "y": 783.6379871632986
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.49",
+        "x": -274.7515108572038,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -100.8139203237123,
+          "y": 213.9856700288222
+        },
+        {
+          "x": -100.8139203237123,
+          "y": 667.4577405507574
+        },
+        {
+          "x": -561.9232712247064,
+          "y": 667.4577405507574
+        }
+      ],
+      "id": "wire-1797422419186",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "27",
+        "x": 25.18517732617407,
+        "y": 213.9856700288222
+      },
+      "end": {
+        "componentId": "grove_relay_1797414723328_4dqmk6n1p",
+        "pinName": "SIG",
+        "x": -561.0346718582367,
+        "y": 800.4596943335415
+      },
+      "color": "#00FFFF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -486.4270546108783,
+          "y": 1023.5590481462636
+        },
+        {
+          "x": -486.4270546108783,
+          "y": 854.2001316990912
+        },
+        {
+          "x": -547.1944271931812,
+          "y": 854.2001316990912
+        },
+        {
+          "x": -547.1944271931812,
+          "y": 834.9296943335415
+        }
+      ],
+      "id": "wire-1797422480945",
+      "start": {
+        "componentId": "power_supply_1797408067859_1yx1nabpv",
+        "pinName": "SIG",
+        "x": -499.48104769195515,
+        "y": 1023.5590481462636
+      },
+      "end": {
+        "componentId": "grove_relay_1797414723328_4dqmk6n1p",
+        "pinName": "NO",
+        "x": -543.9846718582368,
+        "y": 834.9296943335415
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -390.51423006218033,
+          "y": 779.5885700765728
+        },
+        {
+          "x": -489.74528499365687,
+          "y": 779.5885700765728
+        },
+        {
+          "x": -489.74528499365687,
+          "y": 700.0489723008104
+        },
+        {
+          "x": -379.74709816207326,
+          "y": 700.0489723008104
+        },
+        {
+          "x": -379.74709816207326,
+          "y": 386.25766819328425
+        },
+        {
+          "x": -286.13674998654506,
+          "y": 386.25766819328425
+        }
+      ],
+      "id": "wire-1797419744688",
+      "start": {
+        "componentId": "grove_relay_1797414736004_76dmbbpur",
+        "pinName": "GND",
+        "x": -390.51423006218033,
+        "y": 802.9954482515745
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.48",
+        "x": -284.35151085720395,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -87.60501045427831,
+          "y": 163.9856700288222
+        },
+        {
+          "x": -87.60501045427831,
+          "y": 683.887842624388
+        },
+        {
+          "x": -423.0529277909017,
+          "y": 683.887842624388
+        },
+        {
+          "x": -423.0529277909017,
+          "y": 802.9954482515745
+        }
+      ],
+      "id": "wire-1797422594862",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "32",
+        "x": 25.18517732617407,
+        "y": 163.9856700288222
+      },
+      "end": {
+        "componentId": "grove_relay_1797414736004_76dmbbpur",
+        "pinName": "SIG",
+        "x": -423.51423006218033,
+        "y": 802.9954482515745
+      },
+      "color": "#00FFFF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -72.30804382037253,
+          "y": 175.9856700288222
+        },
+        {
+          "x": -72.30804382037253,
+          "y": 776.3041820551704
+        },
+        {
+          "x": -296.4231340732424,
+          "y": 776.3041820551704
+        },
+        {
+          "x": -296.4231340732424,
+          "y": 801.4099744926913
+        }
+      ],
+      "id": "wire-1797422705209",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "33",
+        "x": 25.18517732617407,
+        "y": 175.9856700288222
+      },
+      "end": {
+        "componentId": "grove_relay_1797414748783_r5313f12e",
+        "pinName": "SIG",
+        "x": -296.1450229385973,
+        "y": 783.6379871632986
+      },
+      "color": "#00FFFF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -952.5281550323355,
+          "y": 795.6294148101018
+        },
+        {
+          "x": -952.5281550323355,
+          "y": 578.2195879138442
+        },
+        {
+          "x": -727.7500833198783,
+          "y": 578.2195879138442
+        }
+      ],
+      "id": "wire-1797423888715",
+      "start": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "SIG",
+        "x": -852.9084328114723,
+        "y": 795.6294148101018
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "13t.e",
+        "x": -725.9648441905372,
+        "y": 495.6819130599676
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -703.0039864762294,
+          "y": 765.7345719099355
+        },
+        {
+          "x": -941.8309331505984,
+          "y": 765.7345719099355
+        },
+        {
+          "x": -941.8309331505984,
+          "y": 590.0062059591368
+        },
+        {
+          "x": -718.1500833198783,
+          "y": 590.0062059591368
+        }
+      ],
+      "id": "wire-1797423930638",
+      "start": {
+        "componentId": "grove_relay_1797414662941_759gdrbzp",
+        "pinName": "SIG",
+        "x": -703.0039864762294,
+        "y": 796.4806078128747
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "14t.e",
+        "x": -716.3648441905372,
+        "y": 495.6819130599676
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -578.2347543442805,
+          "y": 800.4596943335415
+        },
+        {
+          "x": -578.2347543442805,
+          "y": 676.8416692023729
+        },
+        {
+          "x": -931.368163471485,
+          "y": 676.8416692023729
+        },
+        {
+          "x": -931.368163471485,
+          "y": 602.140371117772
+        },
+        {
+          "x": -708.5500833198782,
+          "y": 602.140371117772
+        }
+      ],
+      "id": "wire-1797423980550",
+      "start": {
+        "componentId": "grove_relay_1797414723328_4dqmk6n1p",
+        "pinName": "SIG",
+        "x": -561.0346718582367,
+        "y": 800.4596943335415
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "15t.e",
+        "x": -706.7648441905371,
+        "y": 495.6819130599676
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -470.9446470472943,
+          "y": 802.9954482515745
+        },
+        {
+          "x": -470.9446470472943,
+          "y": 689.332284019506
+        },
+        {
+          "x": -920.5306261081205,
+          "y": 689.332284019506
+        },
+        {
+          "x": -920.5306261081205,
+          "y": 613.835405833538
+        },
+        {
+          "x": -698.9500833198783,
+          "y": 613.835405833538
+        }
+      ],
+      "id": "wire-1797424016390",
+      "start": {
+        "componentId": "grove_relay_1797414736004_76dmbbpur",
+        "pinName": "SIG",
+        "x": -423.51423006218033,
+        "y": 802.9954482515745
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "16t.e",
+        "x": -697.1648441905372,
+        "y": 495.6819130599676
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -807.3236572407558,
+          "y": 795.6294148101018
+        },
+        {
+          "x": -817.5850538477915,
+          "y": 795.5429783838282
+        },
+        {
+          "x": -817.5850538477915,
+          "y": 733.1863622303883
+        },
+        {
+          "x": -340.1859065981969,
+          "y": 733.1863622303883
+        },
+        {
+          "x": -340.1859065981969,
+          "y": 418.2640763825335
+        }
+      ],
+      "id": "wire-1797419641835",
+      "start": {
+        "componentId": "grove_relay_1797414677033_zp1n81nve",
+        "pinName": "GND",
+        "x": -819.9084328114723,
+        "y": 795.6294148101018
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.45",
+        "x": -322.7515108572038,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -296.1450229385973,
+          "y": 644.0137163295547
+        },
+        {
+          "x": -905.3941850060083,
+          "y": 644.0137163295547
+        },
+        {
+          "x": -905.3941850060083,
+          "y": 623.5759309007531
+        },
+        {
+          "x": -689.4645389538872,
+          "y": 623.5759309007531
+        },
+        {
+          "x": -689.4645389538872,
+          "y": 495.0640763825335
+        }
+      ],
+      "id": "wire-1797424102515",
+      "start": {
+        "componentId": "grove_relay_1797414748783_r5313f12e",
+        "pinName": "SIG",
+        "x": -296.1450229385973,
+        "y": 783.6379871632986
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "17t.e",
+        "x": -687.5648441905372,
+        "y": 495.6819130599676
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -920.3458412387538,
+          "y": 264.43026588729714
+        },
+        {
+          "x": -920.3458412387538,
+          "y": -29.97358263774902
+        }
+      ],
+      "id": "wire-1797424331768",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "GND2",
+        "x": -1065.947076345514,
+        "y": 264.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4t.e",
+        "x": -584.8543891664335,
+        "y": -29.97358263774902
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1263.9705286273727,
+          "y": 485.4640763825335
+        },
+        {
+          "x": -1263.9705286273727,
+          "y": 189.5124972658035
+        },
+        {
+          "x": -1193.947076345514,
+          "y": 189.5124972658035
+        }
+      ],
+      "id": "wire-1797424597502",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "13t.d",
+        "x": -725.9648441905372,
+        "y": 486.08191305996763
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "25",
+        "x": -1193.947076345514,
+        "y": 188.43026588729714
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -721.2963074072708,
+          "y": 470.3768936971207
+        },
+        {
+          "x": -1277.5036856118647,
+          "y": 470.3768936971207
+        },
+        {
+          "x": -1277.5036856118647,
+          "y": 201.80322805145144
+        },
+        {
+          "x": -1193.947076345514,
+          "y": 201.80322805145144
+        }
+      ],
+      "id": "wire-1797424654905",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "14t.d",
+        "x": -716.3648441905372,
+        "y": 486.08191305996763
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "26",
+        "x": -1193.947076345514,
+        "y": 201.43026588729714
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -711.6963074072708,
+          "y": 454.39681087051025
+        },
+        {
+          "x": -1288.5036856118647,
+          "y": 454.39681087051025
+        },
+        {
+          "x": -1288.5036856118647,
+          "y": 215.79181795291657
+        },
+        {
+          "x": -1193.947076345514,
+          "y": 215.79181795291657
+        }
+      ],
+      "id": "wire-1797424735808",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "15t.d",
+        "x": -706.7648441905371,
+        "y": 486.08191305996763
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "27",
+        "x": -1193.947076345514,
+        "y": 213.43026588729714
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -701.2910989511444,
+          "y": 485.4640763825335
+        },
+        {
+          "x": -701.2910989511444,
+          "y": 441.0386628333357
+        },
+        {
+          "x": -1299.5036856118647,
+          "y": 441.0386628333357
+        },
+        {
+          "x": -1299.5036856118647,
+          "y": 164.69571618239775
+        },
+        {
+          "x": -1193.947076345514,
+          "y": 164.69571618239775
+        }
+      ],
+      "id": "wire-1797424811570",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "16t.d",
+        "x": -697.1648441905372,
+        "y": 486.08191305996763
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "32",
+        "x": -1193.947076345514,
+        "y": 163.43026588729714
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -692.4963074072708,
+          "y": 427.8640763825335
+        },
+        {
+          "x": -1310.0148393364802,
+          "y": 427.8640763825335
+        },
+        {
+          "x": -1310.0148393364802,
+          "y": 176.77577916552335
+        },
+        {
+          "x": -1193.947076345514,
+          "y": 176.77577916552335
+        }
+      ],
+      "id": "wire-1797424904564",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "17t.d",
+        "x": -687.5648441905372,
+        "y": 486.08191305996763
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "33",
+        "x": -1193.947076345514,
+        "y": 175.43026588729714
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 153.18517732617408,
+          "y": 495.0640763825335
+        },
+        {
+          "x": -414.0963074072708,
+          "y": 495.0640763825335
+        }
+      ],
+      "id": "wire-1797425727594",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "3V3",
+        "x": 153.18517732617408,
+        "y": 277.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "46b.f",
+        "x": -409.16484419053717,
+        "y": 524.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 183.4046286031445,
+          "y": 264.9856700288222
+        },
+        {
+          "x": 183.4046286031445,
+          "y": 471.4526305870488
+        },
+        {
+          "x": -418.76484419053713,
+          "y": 471.4526305870488
+        }
+      ],
+      "id": "wire-1797425779407",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "GND2",
+        "x": 153.18517732617408,
+        "y": 264.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "45b.f",
+        "x": -418.76484419053713,
+        "y": 524.4819130599676
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -45.243922548874764,
+          "y": 533.4640763825334
+        },
+        {
+          "x": -45.243922548874764,
+          "y": 870.6760336283747
+        }
+      ],
+      "id": "wire-1797425830429",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "46b.g",
+        "x": -409.16484419053717,
+        "y": 534.0819130599676
+      },
+      "end": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "VCC",
+        "x": 92.38409562004384,
+        "y": 870.6760336283747
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -58.39694224936244,
+          "y": 881.6760336283747
+        },
+        {
+          "x": -58.39694224936244,
+          "y": 447.0404660018243
+        },
+        {
+          "x": -436.0565897896964,
+          "y": 447.0404660018243
+        },
+        {
+          "x": -436.0565897896964,
+          "y": 533.4640763825334
+        },
+        {
+          "x": -419.3307283709195,
+          "y": 533.4640763825334
+        }
+      ],
+      "id": "wire-1797425856533",
+      "start": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "GND",
+        "x": 92.38409562004384,
+        "y": 881.6760336283747
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "45b.g",
+        "x": -418.76484419053713,
+        "y": 534.0819130599676
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 66.31201957810322,
+          "y": 870.6760336283747
+        },
+        {
+          "x": 66.31201957810322,
+          "y": 827.1884309189186
+        },
+        {
+          "x": 92.38409562004384,
+          "y": 827.1884309189186
+        }
+      ],
+      "id": "wire-1797425907824",
+      "start": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "VCC",
+        "x": 92.38409562004384,
+        "y": 870.6760336283747
+      },
+      "end": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "R_EN",
+        "x": 92.38409562004384,
+        "y": 826.6760336283747
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -519.6963074072708,
+          "y": 251.9856700288222
+        }
+      ],
+      "id": "wire-1797426091471",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "13",
+        "x": 25.18517732617407,
+        "y": 251.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "35b.f",
+        "x": -514.7648441905371,
+        "y": 524.4819130599676
+      },
+      "color": "#0000cc",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -530.7456266945574,
+          "y": 226.9856700288222
+        },
+        {
+          "x": -530.7456266945574,
+          "y": 523.8640763825335
+        }
+      ],
+      "id": "wire-1797426126134",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "14",
+        "x": 25.18517732617407,
+        "y": 226.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "34b.f",
+        "x": -524.3648441905373,
+        "y": 524.4819130599676
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1327.5805672642493,
+          "y": 251.43026588729714
+        },
+        {
+          "x": -1327.5805672642493,
+          "y": 505.04414138307493
+        },
+        {
+          "x": -500.3334855451763,
+          "y": 505.04414138307493
+        },
+        {
+          "x": -500.3334855451763,
+          "y": 543.6819130599677
+        }
+      ],
+      "id": "wire-1797426258705",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "13",
+        "x": -1193.947076345514,
+        "y": 251.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "35b.h",
+        "x": -514.7648441905371,
+        "y": 543.6819130599677
+      },
+      "color": "#0000cc",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1336.3576432438683,
+          "y": 226.43026588729714
+        },
+        {
+          "x": -1336.3576432438683,
+          "y": 543.6819130599677
+        }
+      ],
+      "id": "wire-1797426320446",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "14",
+        "x": -1193.947076345514,
+        "y": 226.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "34b.h",
+        "x": -524.3648441905373,
+        "y": 543.6819130599677
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -32.4973885102938,
+          "y": 553.2819130599676
+        },
+        {
+          "x": -32.4973885102938,
+          "y": 804.6760336283747
+        }
+      ],
+      "id": "wire-1797426391185",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "35b.i",
+        "x": -514.7648441905371,
+        "y": 553.2819130599676
+      },
+      "end": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "RPWM",
+        "x": 92.38409562004384,
+        "y": 804.6760336283747
+      },
+      "color": "#FF8C00",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -528.0346718582367,
+          "y": 553.2819130599676
+        },
+        {
+          "x": -528.0346718582367,
+          "y": 570.3308442074417
+        },
+        {
+          "x": -16.1198808980828,
+          "y": 570.3308442074417
+        },
+        {
+          "x": -16.1198808980828,
+          "y": 814.6130650797539
+        },
+        {
+          "x": 92.38409562004384,
+          "y": 814.6130650797539
+        }
+      ],
+      "id": "wire-1797426416128",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "34b.i",
+        "x": -524.3648441905373,
+        "y": 553.2819130599676
+      },
+      "end": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "LPWM",
+        "x": 92.38409562004384,
+        "y": 815.6760336283747
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 255.2137953381993,
+          "y": 710.5169399805342
+        },
+        {
+          "x": 255.2137953381993,
+          "y": 815.6760336283747
+        }
+      ],
+      "id": "wire-1797426539246",
+      "start": {
+        "componentId": "power_supply_1797426498542_4bb382n1i",
+        "pinName": "GND",
+        "x": 178.07847336380513,
+        "y": 710.5169399805342
+      },
+      "end": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "B-",
+        "x": 212.38409562004384,
+        "y": 815.6760336283747
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 278.88546393223334,
+          "y": 804.6760336283747
+        },
+        {
+          "x": 278.88546393223334,
+          "y": 685.6060007035735
+        },
+        {
+          "x": 178.07847336380513,
+          "y": 685.6060007035735
+        }
+      ],
+      "id": "wire-1797426583201",
+      "start": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "B+",
+        "x": 212.38409562004384,
+        "y": 804.6760336283747
+      },
+      "end": {
+        "componentId": "power_supply_1797426498542_4bb382n1i",
+        "pinName": "SIG",
+        "x": 178.07847336380513,
+        "y": 686.5169399805342
+      },
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 38.49729820884303,
+          "y": 870.6760336283747
+        },
+        {
+          "x": 38.49729820884303,
+          "y": 837.2769524767103
+        },
+        {
+          "x": 92.38409562004384,
+          "y": 837.2769524767103
+        }
+      ],
+      "id": "wire-1797426619345",
+      "start": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "VCC",
+        "x": 92.38409562004384,
+        "y": 870.6760336283747
+      },
+      "end": {
+        "componentId": "pro_bts7960_1797407763779_anmx2d7nf",
+        "pinName": "L_EN",
+        "x": 92.38409562004384,
+        "y": 837.6760336283747
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 197.92715254733926,
+          "y": 226.9856700288222
+        },
+        {
+          "x": 197.92715254733926,
+          "y": 366.4594963717505
+        },
+        {
+          "x": -572.3648441905373,
+          "y": 366.4594963717505
+        }
+      ],
+      "id": "wire-1797426742747",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "4",
+        "x": 153.18517732617408,
+        "y": 226.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "29b.f",
+        "x": -572.3648441905373,
+        "y": 524.4819130599676
+      },
+      "color": "#0000cc",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 212.38409562004384,
+          "y": 175.9856700288222
+        },
+        {
+          "x": 212.38409562004384,
+          "y": 351.9594719143001
+        },
+        {
+          "x": -581.9648441905372,
+          "y": 351.9594719143001
+        }
+      ],
+      "id": "wire-1797426787220",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "18",
+        "x": 153.18517732617408,
+        "y": 175.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "28b.f",
+        "x": -581.9648441905372,
+        "y": 524.4819130599676
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -941.8309331505984,
+          "y": 226.43026588729714
+        },
+        {
+          "x": -941.8309331505984,
+          "y": 413.46860185781355
+        },
+        {
+          "x": -561.0346718582367,
+          "y": 413.46860185781355
+        },
+        {
+          "x": -561.0346718582367,
+          "y": 534.0819130599676
+        }
+      ],
+      "id": "wire-1797426875341",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "4",
+        "x": -1065.947076345514,
+        "y": 226.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "29b.g",
+        "x": -572.3648441905373,
+        "y": 534.0819130599676
+      },
+      "color": "#0000cc",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -598.3336151105615,
+          "y": 534.0819130599676
+        },
+        {
+          "x": -598.3336151105615,
+          "y": 396.5921098423943
+        },
+        {
+          "x": -931.368163471485,
+          "y": 396.5921098423943
+        },
+        {
+          "x": -931.368163471485,
+          "y": 173.62806850525007
+        },
+        {
+          "x": -1065.947076345514,
+          "y": 173.62806850525007
+        }
+      ],
+      "id": "wire-1797426901596",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "28b.g",
+        "x": -581.9648441905372,
+        "y": 534.0819130599676
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "18",
+        "x": -1065.947076345514,
+        "y": 175.43026588729714
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 489.9982484297758,
+          "y": 812.5561463439122
+        },
+        {
+          "x": 489.9982484297758,
+          "y": 595.821783093951
+        },
+        {
+          "x": -582.5307283709195,
+          "y": 595.821783093951
+        }
+      ],
+      "id": "wire-1797427059351",
+      "start": {
+        "componentId": "grove_micro_switch_1797408523848_de1jyr7su",
+        "pinName": "SIG",
+        "x": 506.0654540253505,
+        "y": 812.5561463439122
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "28b.i",
+        "x": -581.9648441905372,
+        "y": 553.2819130599676
+      },
+      "color": "#FF00FF",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1240.4105523504718,
+          "y": 264.43026588729714
+        },
+        {
+          "x": -1240.4105523504718,
+          "y": 378.20549899340847
+        },
+        {
+          "x": -601.4379186036261,
+          "y": 378.20549899340847
+        },
+        {
+          "x": -601.4379186036261,
+          "y": 334.20438948389517
+        },
+        {
+          "x": -498.4543891664335,
+          "y": 334.20438948389517
+        },
+        {
+          "x": -498.4543891664335,
+          "y": 418.2640763825335
+        },
+        {
+          "x": -495.5515108572039,
+          "y": 418.2640763825335
+        }
+      ],
+      "id": "wire-1797427241529",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "GND",
+        "x": -1193.947076345514,
+        "y": 264.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.30",
+        "x": -495.5515108572039,
+        "y": 418.88191305996764
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1225.1058186080325,
+          "y": 277.43026588729714
+        },
+        {
+          "x": -1225.1058186080325,
+          "y": 362.9007652509691
+        },
+        {
+          "x": -612.9657154618008,
+          "y": 362.9007652509691
+        },
+        {
+          "x": -612.9657154618008,
+          "y": 320.81274745926066
+        },
+        {
+          "x": -483.7827779586231,
+          "y": 320.81274745926066
+        },
+        {
+          "x": -483.7827779586231,
+          "y": 428.4819130599676
+        }
+      ],
+      "id": "wire-1797427257541",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "VIN",
+        "x": -1193.947076345514,
+        "y": 277.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tp.30",
+        "x": -495.5515108572039,
+        "y": 428.4819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -920.3458412387538,
+          "y": 264.43026588729714
+        },
+        {
+          "x": -920.3458412387538,
+          "y": 348.3621547337156
+        },
+        {
+          "x": -631.159750741709,
+          "y": 348.3621547337156
+        },
+        {
+          "x": -631.159750741709,
+          "y": 311.86047629051194
+        },
+        {
+          "x": -464.07486069870816,
+          "y": 311.86047629051194
+        },
+        {
+          "x": -464.07486069870816,
+          "y": 543.6819130599677
+        }
+      ],
+      "id": "wire-1797427316527",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "GND2",
+        "x": -1065.947076345514,
+        "y": 264.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "45b.h",
+        "x": -418.76484419053713,
+        "y": 543.6819130599677
+      },
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -901.3271748424509,
+          "y": 277.43026588729714
+        },
+        {
+          "x": -901.3271748424509,
+          "y": 329.5844296732516
+        },
+        {
+          "x": -650.759067033441,
+          "y": 329.5844296732516
+        },
+        {
+          "x": -650.759067033441,
+          "y": 299.00328265719133
+        },
+        {
+          "x": -447.5424126686535,
+          "y": 299.00328265719133
+        },
+        {
+          "x": -447.5424126686535,
+          "y": 578.2195879138442
+        },
+        {
+          "x": -409.7307283709195,
+          "y": 578.2195879138442
+        }
+      ],
+      "id": "wire-1797427339286",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "3V3",
+        "x": -1065.947076345514,
+        "y": 277.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "46b.h",
+        "x": -409.16484419053717,
+        "y": 543.6819130599677
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 368.5373110199288,
+          "y": 810.884555633733
+        },
+        {
+          "x": 368.5373110199288,
+          "y": 578.1653506221677
+        },
+        {
+          "x": -390.51423006218033,
+          "y": 578.1653506221677
+        },
+        {
+          "x": -390.51423006218033,
+          "y": 553.2819130599676
+        }
+      ],
+      "id": "wire-1797427534710",
+      "start": {
+        "componentId": "grove_micro_switch_1797408531337_z1v6zdeod",
+        "pinName": "VCC",
+        "x": 375.59663172791574,
+        "y": 810.884555633733
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "46b.i",
+        "x": -409.16484419053717,
+        "y": 553.2819130599676
+      },
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 351.8772885682481,
+          "y": 810.884555633733
+        },
+        {
+          "x": 351.8772885682481,
+          "y": 612.3118947690144
+        },
+        {
+          "x": -572.9307283709195,
+          "y": 612.3118947690144
+        }
+      ],
+      "id": "wire-1797426954712",
+      "start": {
+        "componentId": "grove_micro_switch_1797408531337_z1v6zdeod",
+        "pinName": "SIG",
+        "x": 353.59663172791574,
+        "y": 810.884555633733
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "29b.i",
+        "x": -572.3648441905373,
+        "y": 553.2819130599676
+      },
+      "color": "#0000cc",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": 528.0654540253505,
+          "y": 562.8819130599676
+        }
+      ],
+      "id": "wire-1797427647223",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "46b.j",
+        "x": -409.16484419053717,
+        "y": 562.8819130599676
+      },
+      "end": {
+        "componentId": "grove_micro_switch_1797408523848_de1jyr7su",
+        "pinName": "VCC",
+        "x": 528.0654540253505,
+        "y": 812.5561463439122
+      },
+      "color": "#FF8C00",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -418.76484419053713,
+          "y": 810.884555633733
+        }
+      ],
+      "id": "wire-1797427670673",
+      "start": {
+        "componentId": "grove_micro_switch_1797408531337_z1v6zdeod",
+        "pinName": "GND",
+        "x": 386.59663172791574,
+        "y": 810.884555633733
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "45b.i",
+        "x": -418.76484419053713,
+        "y": 553.2819130599676
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -418.76484419053713,
+          "y": 812.5561463439122
+        }
+      ],
+      "id": "wire-1797427684857",
+      "start": {
+        "componentId": "grove_micro_switch_1797408523848_de1jyr7su",
+        "pinName": "GND",
+        "x": 539.0654540253505,
+        "y": 812.5561463439122
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "45b.j",
+        "x": -418.76484419053713,
+        "y": 562.8819130599676
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -639.5515108572039,
+          "y": 591.6819130599677
+        }
+      ],
+      "id": "wire-1797428042359",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "tn.17",
+        "x": -639.5515108572039,
+        "y": 418.88191305996764
+      },
+      "end": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "bn.18",
+        "x": -629.9515108572039,
+        "y": 591.6819130599677
+      },
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "id": "wire-1797469157088",
+      "start": {
+        "componentId": "breadboard_1797410979374_j3ymttygt",
+        "pinName": "bn.19",
+        "x": -620.3515108572038,
+        "y": 591.6819130599677
+      },
+      "end": {
+        "componentId": "resistor_330_1797469112952_1mu2xcsx1",
+        "pinName": "2",
+        "x": -1650.4515620136642,
+        "y": 857.1874790107098
+      },
+      "waypoints": [
+        {
+          "x": -1597.2927359410373,
+          "y": 591.6819130599677
+        },
+        {
+          "x": -1597.2927359410373,
+          "y": 795.6294148101018
+        },
+        {
+          "x": -1640.8515620136643,
+          "y": 795.6294148101018
+        }
+      ],
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797469676055",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "GND",
+        "x": -1193.947076345514,
+        "y": 264.43026588729714
+      },
+      "end": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "GND",
+        "x": -2014.859490574648,
+        "y": -31.221471553761745
+      },
+      "waypoints": [
+        {
+          "x": -1350.6212608228616,
+          "y": 264.43026588729714
+        },
+        {
+          "x": -1350.6212608228616,
+          "y": 137.43026588729714
+        },
+        {
+          "x": -2060.071229798414,
+          "y": 137.43026588729714
+        },
+        {
+          "x": -2060.071229798414,
+          "y": -30.32837332027954
+        },
+        {
+          "x": -2014.859490574648,
+          "y": -30.32837332027954
+        }
+      ],
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797469871482",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "VIN",
+        "x": -1193.947076345514,
+        "y": 277.43026588729714
+      },
+      "end": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "VCC",
+        "x": -2014.859490574648,
+        "y": -21.721471553761745
+      },
+      "waypoints": [
+        {
+          "x": -1362.1043694008388,
+          "y": 277.43026588729714
+        },
+        {
+          "x": -1362.1043694008388,
+          "y": 148.58627585758717
+        },
+        {
+          "x": -2071.730523879813,
+          "y": 148.58627585758717
+        },
+        {
+          "x": -2071.730523879813,
+          "y": -20.209290270545957
+        },
+        {
+          "x": -2014.859490574648,
+          "y": -20.209290270545957
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797470034575",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "21",
+        "x": -1065.947076345514,
+        "y": 150.43026588729714
+      },
+      "end": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "SDA",
+        "x": -2014.859490574648,
+        "y": -12.221471553761745
+      },
+      "waypoints": [
+        {
+          "x": -1018.9458064759926,
+          "y": 150.43026588729714
+        },
+        {
+          "x": -1018.9458064759926,
+          "y": 18.02641736225098
+        },
+        {
+          "x": -1597.2927359410373,
+          "y": 18.02641736225098
+        },
+        {
+          "x": -1597.2927359410373,
+          "y": 125.79980144489562
+        },
+        {
+          "x": -2049.425787376267,
+          "y": 125.79980144489562
+        },
+        {
+          "x": -2049.425787376267,
+          "y": -11.579929194668098
+        },
+        {
+          "x": -2014.859490574648,
+          "y": -11.579929194668098
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797470058687",
+      "start": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "SCL",
+        "x": -2014.859490574648,
+        "y": -2.721471553761745
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "22",
+        "x": -1065.947076345514,
+        "y": 112.43026588729714
+      },
+      "waypoints": [
+        {
+          "x": -2037.2595674652425,
+          "y": -2.721471553761745
+        },
+        {
+          "x": -2037.2595674652425,
+          "y": 113.18031430624437
+        },
+        {
+          "x": -1606.3987183190354,
+          "y": 113.18031430624437
+        },
+        {
+          "x": -1606.3987183190354,
+          "y": 8.123547328095572
+        },
+        {
+          "x": -1007.5464654601034,
+          "y": 8.123547328095572
+        },
+        {
+          "x": -1007.5464654601034,
+          "y": 112.43026588729714
+        }
+      ],
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797471267738",
+      "start": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "VCC",
+        "x": -2014.859490574648,
+        "y": -21.721471553761745
+      },
+      "end": {
+        "componentId": "grove_green_led_1797409652878_85dg7hu6t",
+        "pinName": "VCC",
+        "x": -1965.2642089242668,
+        "y": -348.3600431177858
+      },
+      "waypoints": [
+        {
+          "x": -2084.7989876727584,
+          "y": -21.721471553761745
+        },
+        {
+          "x": -2084.7989876727584,
+          "y": -398.415417468569
+        },
+        {
+          "x": -1965.2642089242668,
+          "y": -398.415417468569
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797471109964",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "19",
+        "x": -1065.947076345514,
+        "y": 163.43026588729714
+      },
+      "end": {
+        "componentId": "grove_green_led_1797409652878_85dg7hu6t",
+        "pinName": "SIG",
+        "x": -1987.2642089242668,
+        "y": -348.3600431177858
+      },
+      "waypoints": [
+        {
+          "x": -1028.5103238665954,
+          "y": 163.43026588729714
+        },
+        {
+          "x": -1028.5103238665954,
+          "y": 63.873664614304225
+        },
+        {
+          "x": -1615.4068451219907,
+          "y": 63.873664614304225
+        },
+        {
+          "x": -1615.4068451219907,
+          "y": -383.2662607829603
+        },
+        {
+          "x": -1987.2642089242668,
+          "y": -383.2662607829603
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797471343571",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "23",
+        "x": -1065.947076345514,
+        "y": 99.43026588729714
+      },
+      "end": {
+        "componentId": "grove_led_pack_1797409672570_q0u8kjnhe",
+        "pinName": "SIG",
+        "x": -1832.0382205946735,
+        "y": -345.65665890158164
+      },
+      "waypoints": [
+        {
+          "x": -1042.4470596865074,
+          "y": 99.43026588729714
+        },
+        {
+          "x": -1042.4470596865074,
+          "y": -41.32112243523616
+        },
+        {
+          "x": -1607.8396214593,
+          "y": -41.32112243523616
+        },
+        {
+          "x": -1607.8396214593,
+          "y": -396.5036291899392
+        },
+        {
+          "x": -1832.0382205946735,
+          "y": -396.5036291899392
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797471355637",
+      "start": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "VCC",
+        "x": -2014.859490574648,
+        "y": -21.721471553761745
+      },
+      "end": {
+        "componentId": "grove_led_pack_1797409672570_q0u8kjnhe",
+        "pinName": "VCC",
+        "x": -1810.0382205946735,
+        "y": -345.65665890158164
+      },
+      "waypoints": [
+        {
+          "x": -2103.645406398518,
+          "y": -21.721471553761745
+        },
+        {
+          "x": -2103.645406398518,
+          "y": -416.7997724330651
+        },
+        {
+          "x": -1810.9383854600678,
+          "y": -416.7997724330651
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797471375621",
+      "start": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "GND",
+        "x": -2014.859490574648,
+        "y": -31.221471553761745
+      },
+      "end": {
+        "componentId": "grove_green_led_1797409652878_85dg7hu6t",
+        "pinName": "GND",
+        "x": -1954.2642089242668,
+        "y": -348.3600431177858
+      },
+      "waypoints": [
+        {
+          "x": -2122.491825124278,
+          "y": -31.221471553761745
+        },
+        {
+          "x": -2122.491825124278,
+          "y": -432.7467421240926
+        },
+        {
+          "x": -1954.2642089242668,
+          "y": -432.7467421240926
+        }
+      ],
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797471400262",
+      "start": {
+        "componentId": "lcd1602_i2c_1797408641526_v2t5y5why",
+        "pinName": "GND",
+        "x": -2014.859490574648,
+        "y": -31.221471553761745
+      },
+      "end": {
+        "componentId": "grove_led_pack_1797409672570_q0u8kjnhe",
+        "pinName": "GND",
+        "x": -1799.0382205946735,
+        "y": -345.65665890158164
+      },
+      "waypoints": [
+        {
+          "x": -2141.3382438500375,
+          "y": -31.221471553761745
+        },
+        {
+          "x": -2141.3382438500375,
+          "y": -448.69371181512
+        },
+        {
+          "x": -1799.0382205946735,
+          "y": -448.69371181512
+        }
+      ],
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797472652023",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "3V3",
+        "x": 153.18517732617408,
+        "y": 277.9856700288222
+      },
+      "end": {
+        "componentId": "slide_switch_1797472567480_81lrxcypc",
+        "pinName": "3",
+        "x": -109.20076189926928,
+        "y": -63.74946489442621
+      },
+      "waypoints": [
+        {
+          "x": 233.60843986597658,
+          "y": 277.9856700288222
+        },
+        {
+          "x": 233.60843986597658,
+          "y": -38.05761127620635
+        },
+        {
+          "x": -110.61103779617179,
+          "y": -38.05761127620635
+        },
+        {
+          "x": -110.61103779617179,
+          "y": -63.74946489442621
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797472670100",
+      "start": {
+        "componentId": "slide_switch_1797472567480_81lrxcypc",
+        "pinName": "2",
+        "x": -118.70076189926928,
+        "y": -63.74946489442621
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "13t.d",
+        "x": -498.4543891664335,
+        "y": -39.57358263774901
+      },
+      "waypoints": [
+        {
+          "x": -118.70076189926928,
+          "y": -39.57358263774901
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797472760894",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "3V3",
+        "x": -1065.947076345514,
+        "y": 277.43026588729714
+      },
+      "end": {
+        "componentId": "slide_switch_1797472748529_kkohm8bv7",
+        "pinName": "2",
+        "x": -844.1437977079211,
+        "y": 104.17221329672657
+      },
+      "waypoints": [
+        {
+          "x": -905.3941850060083,
+          "y": 277.43026588729714
+        },
+        {
+          "x": -905.3941850060083,
+          "y": 121.18031430624437
+        },
+        {
+          "x": -844.1437977079211,
+          "y": 121.18031430624437
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797472783601",
+      "start": {
+        "componentId": "slide_switch_1797472748529_kkohm8bv7",
+        "pinName": "3",
+        "x": -834.6437977079211,
+        "y": 104.17221329672657
+      },
+      "end": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "13t.e",
+        "x": -498.4543891664335,
+        "y": -29.97358263774902
+      },
+      "waypoints": [
+        {
+          "x": -436.0565897896964,
+          "y": 104.17221329672657
+        },
+        {
+          "x": -436.0565897896964,
+          "y": -29.97358263774902
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797469141938",
+      "start": {
+        "componentId": "resistor_330_1797469112952_1mu2xcsx1",
+        "pinName": "1",
+        "x": -1650.451562013664,
+        "y": 915.9874790107098
+      },
+      "end": {
+        "componentId": "led_1797423517869_beje0pvf4",
+        "pinName": "C",
+        "x": -1439.4582286803306,
+        "y": 886.5874790107098
+      },
+      "waypoints": [
+        {
+          "x": -1541.2317962940303,
+          "y": 847.5874790107098
+        },
+        {
+          "x": -1541.2317962940303,
+          "y": 915.9189524089601
+        },
+        {
+          "x": -1439.4582286803306,
+          "y": 915.9189524089601
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -533.2841139385229,
+          "y": 27.626417362250976
+        },
+        {
+          "x": -533.2841139385229,
+          "y": 78.55492948110414
+        },
+        {
+          "x": -662.1913451527977,
+          "y": 78.55492948110414
+        },
+        {
+          "x": -662.1913451527977,
+          "y": 38.4891684280187
+        },
+        {
+          "x": -1573.5936757850945,
+          "y": 38.4891684280187
+        },
+        {
+          "x": -1573.5936757850945,
+          "y": 706.826781003324
+        },
+        {
+          "x": -1476.0182286803306,
+          "y": 706.826781003324
+        },
+        {
+          "x": -1476.0182286803308,
+          "y": 710.9134660152826
+        }
+      ],
+      "id": "wire-1797417874903",
+      "start": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "9b.i",
+        "x": -536.8543891664335,
+        "y": 27.626417362250976
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "6b.j",
+        "x": -1476.0182286803308,
+        "y": 706.1474790107097
+      },
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -479.2543891664335,
+          "y": 89.6700207873082
+        },
+        {
+          "x": -688.0866798408128,
+          "y": 89.6700207873082
+        },
+        {
+          "x": -688.0866798408128,
+          "y": 50.35226246834075
+        },
+        {
+          "x": -1564.6631647476172,
+          "y": 50.35226246834075
+        },
+        {
+          "x": -1564.6631647476172,
+          "y": 716.3938894531021
+        },
+        {
+          "x": -1476.0182286803308,
+          "y": 716.3938894531021
+        }
+      ],
+      "id": "wire-1797417938226",
+      "start": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "15b.h",
+        "x": -479.2543891664335,
+        "y": 18.02641736225098
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "7b.j",
+        "x": -1476.0182286803308,
+        "y": 715.7474790107099
+      },
+      "color": "#FF8C00",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1333.620168545927,
+          "y": 706.1474790107097
+        },
+        {
+          "x": -1333.620168545927,
+          "y": 599.3132582899193
+        },
+        {
+          "x": -1007.5464654601034,
+          "y": 599.3132582899193
+        },
+        {
+          "x": -1007.5464654601034,
+          "y": 113.18031430624437
+        },
+        {
+          "x": -1065.947076345514,
+          "y": 113.18031430624437
+        }
+      ],
+      "id": "wire-1797418070272",
+      "start": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "6t.a",
+        "x": -1370.4182286803307,
+        "y": 706.1474790107097
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "22",
+        "x": -1065.947076345514,
+        "y": 112.43026588729714
+      },
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1193.947076345514,
+          "y": 137.9856700288222
+        },
+        {
+          "x": -1252.6350747692472,
+          "y": 137.9856700288222
+        },
+        {
+          "x": -1252.6350747692472,
+          "y": 613.1002889137749
+        },
+        {
+          "x": -1310.0148393364802,
+          "y": 613.1002889137749
+        },
+        {
+          "x": -1310.0148393364802,
+          "y": 715.2741968118507
+        },
+        {
+          "x": -1370.4182286803307,
+          "y": 715.2741968118507
+        }
+      ],
+      "id": "wire-1797418109002",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "34",
+        "x": -1193.947076345514,
+        "y": 137.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "7t.a",
+        "x": -1370.4182286803307,
+        "y": 715.7474790107099
+      },
+      "color": "#FF8C00",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1035.458567541469,
+          "y": 188.43026588729714
+        },
+        {
+          "x": -1035.458567541469,
+          "y": 850.1474790107097
+        }
+      ],
+      "id": "wire-1797427848335",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "5",
+        "x": -1065.947076345514,
+        "y": 188.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "21t.a",
+        "x": -1370.4182286803307,
+        "y": 850.1474790107097
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -871.7350409169304,
+          "y": 188.9856700288222
+        },
+        {
+          "x": -871.7350409169304,
+          "y": 306.7343225814103
+        },
+        {
+          "x": -993.2349620502812,
+          "y": 306.7343225814103
+        },
+        {
+          "x": -993.2349620502812,
+          "y": 833.1349325930942
+        },
+        {
+          "x": -1380.0182286803308,
+          "y": 833.1349325930942
+        }
+      ],
+      "id": "wire-1797427913771",
+      "start": {
+        "componentId": "esp32",
+        "pinName": "5",
+        "x": 153.18517732617408,
+        "y": 188.9856700288222
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "21t.b",
+        "x": -1380.0182286803308,
+        "y": 850.1474790107097
+      },
+      "color": "#8B4513",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1389.6182286803307,
+          "y": 886.5874790107098
+        }
+      ],
+      "id": "wire-1797427936234",
+      "start": {
+        "componentId": "led_1797423517869_beje0pvf4",
+        "pinName": "A",
+        "x": -1429.4582286803306,
+        "y": 886.5874790107098
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "21t.c",
+        "x": -1389.6182286803307,
+        "y": 850.1474790107097
+      },
+      "color": "#22c55e",
+      "autoRouted": true
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1587.9036935183915,
+          "y": 27.626417362250976
+        },
+        {
+          "x": -1587.9036935183915,
+          "y": 697.226781003324
+        },
+        {
+          "x": -1476.0182286803306,
+          "y": 697.226781003324
+        },
+        {
+          "x": -1476.0182286803308,
+          "y": 695.501987935567
+        }
+      ],
+      "id": "wire-1797417824085",
+      "start": {
+        "componentId": "breadboard_mini_1797410907483_gbarg963r",
+        "pinName": "4b.i",
+        "x": -584.8543891664335,
+        "y": 27.626417362250976
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "5b.j",
+        "x": -1476.0182286803308,
+        "y": 696.5474790107098
+      },
+      "color": "#32CD32",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797473035029",
+      "start": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "37b.j",
+        "x": -1476.0182286803306,
+        "y": 1003.7474790107096
+      },
+      "end": {
+        "componentId": "membrane_keypad_1797408749259_advwhnbry",
+        "pinName": "R1",
+        "x": -1892.6079760236414,
+        "y": 543.2296921191005
+      },
+      "waypoints": [
+        {
+          "x": -1892.6079760236414,
+          "y": 1003.7474790107098
+        }
+      ],
+      "color": "#32CD32",
+      "autoRouted": true
+    },
+    {
+      "id": "wire-1797473046661",
+      "start": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "36b.j",
+        "x": -1476.0182286803306,
+        "y": 994.1474790107097
+      },
+      "end": {
+        "componentId": "membrane_keypad_1797408749259_advwhnbry",
+        "pinName": "R2",
+        "x": -1882.6079760236414,
+        "y": 543.2296921191005
+      },
+      "waypoints": [
+        {
+          "x": -1882.6079760236414,
+          "y": 994.1474790107097
+        }
+      ],
+      "color": "#FFD700",
+      "autoRouted": true
+    },
+    {
+      "id": "wire-1797473350820",
+      "start": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "35b.j",
+        "x": -1476.0182286803306,
+        "y": 984.5474790107098
+      },
+      "end": {
+        "componentId": "membrane_keypad_1797408749259_advwhnbry",
+        "pinName": "R3",
+        "x": -1873.1079760236414,
+        "y": 543.2296921191005
+      },
+      "waypoints": [
+        {
+          "x": -1873.1079760236414,
+          "y": 984.5474790107098
+        }
+      ],
+      "color": "#000000",
+      "autoRouted": true
+    },
+    {
+      "id": "wire-1797473364346",
+      "start": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "34b.j",
+        "x": -1476.0182286803306,
+        "y": 974.9474790107097
+      },
+      "end": {
+        "componentId": "membrane_keypad_1797408749259_advwhnbry",
+        "pinName": "R4",
+        "x": -1863.6079760236414,
+        "y": 543.2296921191005
+      },
+      "waypoints": [
+        {
+          "x": -1863.6079760236414,
+          "y": 974.9474790107097
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": true
+    },
+    {
+      "id": "wire-1797473510656",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "21",
+        "x": -1065.947076345514,
+        "y": 150.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "37b.i",
+        "x": -1466.4182286803307,
+        "y": 1003.7474790107096
+      },
+      "waypoints": [
+        {
+          "x": -970.9195382800154,
+          "y": 150.43026588729714
+        },
+        {
+          "x": -970.9195382800154,
+          "y": 1003.7474790107098
+        }
+      ],
+      "color": "#22c55e",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797473530041",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "22",
+        "x": -1065.947076345514,
+        "y": 112.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "36b.i",
+        "x": -1466.4182286803307,
+        "y": 994.1474790107097
+      },
+      "waypoints": [
+        {
+          "x": -982.7431977864976,
+          "y": 112.43026588729714
+        },
+        {
+          "x": -982.7431977864976,
+          "y": 994.1474790107097
+        }
+      ],
+      "color": "#FFD700",
+      "autoRouted": false
+    },
+    {
+      "waypoints": [
+        {
+          "x": -1350.6212608228616,
+          "y": 696.5474790107098
+        },
+        {
+          "x": -1350.6212608228616,
+          "y": 579.6694486833528
+        },
+        {
+          "x": -1018.9458064759926,
+          "y": 579.6694486833528
+        },
+        {
+          "x": -1018.9458064759926,
+          "y": 150.9856700288222
+        },
+        {
+          "x": -1065.947076345514,
+          "y": 150.9856700288222
+        }
+      ],
+      "id": "wire-1797418039549",
+      "start": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "5t.a",
+        "x": -1370.4182286803307,
+        "y": 696.5474790107098
+      },
+      "end": {
+        "componentId": "esp32-2",
+        "pinName": "21",
+        "x": -1065.947076345514,
+        "y": 150.43026588729714
+      },
+      "color": "#32CD32",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797473591171",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "GND",
+        "x": -1193.947076345514,
+        "y": 264.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "35b.i",
+        "x": -1466.4182286803307,
+        "y": 984.5474790107098
+      },
+      "waypoints": [
+        {
+          "x": -1377.7882043817485,
+          "y": 264.43026588729714
+        },
+        {
+          "x": -1377.7882043817485,
+          "y": 553.2819130599676
+        },
+        {
+          "x": -1048.002525086026,
+          "y": 553.2819130599676
+        },
+        {
+          "x": -1048.002525086026,
+          "y": 984.5474790107098
+        }
+      ],
+      "color": "#000000",
+      "autoRouted": false
+    },
+    {
+      "id": "wire-1797473638124",
+      "start": {
+        "componentId": "esp32-2",
+        "pinName": "VIN",
+        "x": -1193.947076345514,
+        "y": 277.43026588729714
+      },
+      "end": {
+        "componentId": "breadboard_1797417627498_4kl4u8x8c",
+        "pinName": "34b.i",
+        "x": -1466.4182286803307,
+        "y": 974.9474790107097
+      },
+      "waypoints": [
+        {
+          "x": -1402.3339642053306,
+          "y": 277.43026588729714
+        },
+        {
+          "x": -1402.3339642053306,
+          "y": 974.9474790107097
+        }
+      ],
+      "color": "#cc0000",
+      "autoRouted": false
+    }
+  ],
+  "activeBoardId": "raspberry-pi-4"
+}
