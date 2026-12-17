@@ -1,0 +1,708 @@
+{
+	"version": 1,
+	"allow_edit": true,
+	"plugins": [],
+	"panes": [
+		{
+			"id": "h0z10m",
+			"width": 1,
+			"row": {
+				"4": 1,
+				"5": 1,
+				"6": 1
+			},
+			"col": {
+				"4": 2,
+				"5": 2,
+				"6": 2
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "hr6fhr",
+					"type": "gauge",
+					"settings": {
+						"title": "ความชื้นอากาศ",
+						"value": "#[\"Device1ESP32Ctrl\"][\"shadow\"][\"humidity\"]",
+						"units": "RH%",
+						"min_value": 0,
+						"max_value": 100,
+						"decimal": 2,
+						"human_friendly": true,
+						"rangecolor": [
+							{
+								"from": "0",
+								"to": "10",
+								"color": "#ffd600"
+							},
+							{
+								"from": "11",
+								"to": "30",
+								"color": "#4cf0e7"
+							},
+							{
+								"from": "31",
+								"to": "60",
+								"color": "#27bff2"
+							},
+							{
+								"from": "61",
+								"to": "80",
+								"color": "#2962ff"
+							},
+							{
+								"from": "81",
+								"to": "100",
+								"color": "#1034fc"
+							}
+						],
+						"rangeonpercent": false,
+						"id": "hr6fhr"
+					}
+				}
+			]
+		},
+		{
+			"id": "ob8bki",
+			"width": 1,
+			"row": {
+				"4": 1,
+				"5": 1,
+				"6": 1
+			},
+			"col": {
+				"4": 3,
+				"5": 3,
+				"6": 3
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "obpkkr",
+					"type": "gauge",
+					"settings": {
+						"title": "ความเข้มแสง",
+						"value": "#[\"Device1ESP32Ctrl\"][\"shadow\"][\"lux\"]",
+						"units": "lux",
+						"min_value": 0,
+						"max_value": 65535,
+						"decimal": 2,
+						"human_friendly": true,
+						"rangeonpercent": false,
+						"id": "obpkkr"
+					}
+				}
+			]
+		},
+		{
+			"id": "8qyw20",
+			"width": 1,
+			"row": {
+				"4": 1,
+				"5": 1,
+				"6": 1
+			},
+			"col": {
+				"4": 4,
+				"5": 4,
+				"6": 4
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "mwe2cf",
+					"type": "gauge",
+					"settings": {
+						"title": "ความชื้นในดิน",
+						"value": "#[\"Device1ESP32Ctrl\"][\"shadow\"][\"soil\"]",
+						"units": "%",
+						"min_value": 0,
+						"max_value": 100,
+						"decimal": 2,
+						"human_friendly": true,
+						"rangeonpercent": false,
+						"rangecolor": [
+							{
+								"from": "0",
+								"to": "20",
+								"color": "#ffab00"
+							},
+							{
+								"from": "21",
+								"to": "40",
+								"color": "#ffd600"
+							},
+							{
+								"from": "41",
+								"to": "60",
+								"color": "#64dd17"
+							},
+							{
+								"from": "61",
+								"to": "80",
+								"color": "#00a61c"
+							},
+							{
+								"from": "81",
+								"to": "100",
+								"color": "#0a5907"
+							}
+						],
+						"id": "mwe2cf"
+					}
+				}
+			]
+		},
+		{
+			"id": "ny0qzr",
+			"width": 1,
+			"row": {
+				"4": 1,
+				"5": 1,
+				"6": 1
+			},
+			"col": {
+				"4": 1,
+				"5": 1,
+				"6": 1
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "ldmdbb",
+					"type": "gauge",
+					"settings": {
+						"title": "อุณหภูมิอากาศ",
+						"value": "#[\"Device1ESP32Ctrl\"][\"shadow\"][\"temperature\"]",
+						"units": "C",
+						"min_value": 0,
+						"max_value": 100,
+						"decimal": 2,
+						"human_friendly": true,
+						"rangecolor": [
+							{
+								"from": "0",
+								"to": "20",
+								"color": "#00b8d4"
+							},
+							{
+								"from": "21",
+								"to": "25",
+								"color": "#ffd600"
+							},
+							{
+								"from": "26",
+								"to": "30",
+								"color": "#ff6d00"
+							},
+							{
+								"from": "31",
+								"to": "40",
+								"color": "#ff0101"
+							},
+							{
+								"from": "41",
+								"to": "100",
+								"color": "#d50000"
+							}
+						],
+						"rangeonpercent": false,
+						"id": "ldmdbb"
+					}
+				}
+			]
+		},
+		{
+			"id": "g6f6b3",
+			"title": "ระบบไฟสำหรับพืช",
+			"width": 1,
+			"row": {
+				"4": 7,
+				"5": 7,
+				"6": 6
+			},
+			"col": {
+				"4": 3,
+				"5": 3,
+				"6": 1
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "e66qr1",
+					"type": "Button",
+					"settings": {
+						"caption": "ON",
+						"label": "เปิดไฟLEDพืช",
+						"color": "#64dd17",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay5\",\"on\")",
+						"onInitial": null,
+						"id": "e66qr1"
+					}
+				},
+				{
+					"id": "x07jfr",
+					"type": "Button",
+					"settings": {
+						"caption": "OFF",
+						"label": "ปิดไฟLEDพืช",
+						"color": "#d50000",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay5\",\"off\")",
+						"onInitial": null,
+						"id": "x07jfr"
+					}
+				}
+			]
+		},
+		{
+			"id": "f86cu4",
+			"title": "ระบบปั้มรดน้ำ",
+			"width": 1,
+			"row": {
+				"4": 7,
+				"5": 7,
+				"6": 6
+			},
+			"col": {
+				"4": 4,
+				"5": 4,
+				"6": 2
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "3xwr7g",
+					"type": "Button",
+					"settings": {
+						"caption": "ON",
+						"label": "เปิดปั้มน้ำ",
+						"color": "#64dd17",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay4\",\"on\")",
+						"onInitial": null,
+						"id": "3xwr7g"
+					}
+				},
+				{
+					"id": "h2z49m",
+					"type": "Button",
+					"settings": {
+						"caption": "OFF",
+						"label": "ปิดปั้มน้ำ",
+						"color": "#d50000",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay4\",\"off\")",
+						"onInitial": null,
+						"id": "h2z49m"
+					}
+				}
+			]
+		},
+		{
+			"id": "s0o0yi",
+			"title": "ระบบระบายอากาศ",
+			"width": 1,
+			"row": {
+				"4": 7,
+				"5": 7,
+				"6": 1
+			},
+			"col": {
+				"4": 1,
+				"5": 1,
+				"6": 5
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "7w1gqa",
+					"type": "Button",
+					"settings": {
+						"caption": "ON",
+						"label": "เปิดพัดลม",
+						"color": "#64dd17",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay1\",\"on\")",
+						"onInitial": null,
+						"id": "7w1gqa"
+					}
+				},
+				{
+					"id": "96ypbt",
+					"type": "Button",
+					"settings": {
+						"caption": "OFF",
+						"label": "ปิดพัดลม",
+						"color": "#d50000",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay1\",\"off\")",
+						"onInitial": null,
+						"id": "96ypbt"
+					}
+				}
+			]
+		},
+		{
+			"id": "jliqmv",
+			"title": "ระบบทำความร้อน",
+			"width": 1,
+			"row": {
+				"5": 7,
+				"6": 1
+			},
+			"col": {
+				"5": 2,
+				"6": 6
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "dsnbfu",
+					"type": "Button",
+					"settings": {
+						"caption": "ON",
+						"label": "เปิดฮีตเตอร์",
+						"color": "#64dd17",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay2\",\"on\")",
+						"onInitial": null,
+						"id": "dsnbfu"
+					}
+				},
+				{
+					"id": "oywgj6",
+					"type": "Button",
+					"settings": {
+						"caption": "OFF",
+						"label": "ปิดฮีตเตอร์",
+						"color": "#d50000",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay2\",\"off\")",
+						"onInitial": null,
+						"id": "oywgj6"
+					}
+				}
+			]
+		},
+		{
+			"id": "r7zi2t",
+			"title": "ระบบพ่นหมอก",
+			"width": 1,
+			"row": {
+				"4": 7,
+				"5": 13,
+				"6": 6
+			},
+			"col": {
+				"4": 2,
+				"5": 1,
+				"6": 3
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "mipar2",
+					"type": "Button",
+					"settings": {
+						"caption": "ON",
+						"label": "เปิดปั้มพ่นหมอก",
+						"color": "#64dd17",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay3\",\"on\")",
+						"onInitial": null,
+						"id": "mipar2"
+					}
+				},
+				{
+					"id": "7v1jss",
+					"type": "Button",
+					"settings": {
+						"caption": "OFF",
+						"label": "ปิดปั้มพ่นหมอก",
+						"color": "#d50000",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"relay3\",\"off\")",
+						"onInitial": null,
+						"id": "7v1jss"
+					}
+				}
+			]
+		},
+		{
+			"id": "s4ruyk",
+			"title": "ตั้งค่าความชื้นดิน",
+			"width": 1,
+			"row": {
+				"4": 13,
+				"5": 13,
+				"6": 7
+			},
+			"col": {
+				"4": 4,
+				"5": 4,
+				"6": 6
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "cczicc",
+					"type": "Slider",
+					"settings": {
+						"caption": "ความชื้นดินต่ำสุด(เปิดระบบรดน้ำ)",
+						"color": "green",
+						"showvalue": true,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"min_soil\",+value)",
+						"onInitial": null,
+						"id": "cczicc"
+					}
+				},
+				{
+					"id": "9gtdbe",
+					"type": "Slider",
+					"settings": {
+						"caption": "ความชื้นดินสูงสุด(ปิดระบบรดน้ำ)",
+						"color": "green",
+						"showvalue": true,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"max_soil\",+value)",
+						"onInitial": null,
+						"id": "9gtdbe"
+					}
+				}
+			]
+		},
+		{
+			"id": "pxd45d",
+			"title": "ตั้งค่าความเข้มแสง",
+			"width": 1,
+			"row": {
+				"4": 13,
+				"5": 13,
+				"6": 7
+			},
+			"col": {
+				"4": 3,
+				"5": 3,
+				"6": 5
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "f2606b",
+					"type": "Slider",
+					"settings": {
+						"caption": "ความเข้มแสงต่ำสุด(เปิดม่าน)",
+						"color": "yellow",
+						"showvalue": true,
+						"min": "0",
+						"max": "5000",
+						"step": "5",
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"min_lux\",+value)",
+						"onInitial": null,
+						"id": "f2606b"
+					}
+				},
+				{
+					"id": "fgw6o6",
+					"type": "Slider",
+					"settings": {
+						"caption": "ความเข้มแสงสูงสุด(ปิดม่าน)",
+						"color": "yellow",
+						"showvalue": true,
+						"min": "0",
+						"max": "5000",
+						"step": "5",
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"max_lux\",+value)",
+						"onInitial": null,
+						"id": "fgw6o6"
+					}
+				}
+			]
+		},
+		{
+			"id": "xpykdd",
+			"title": "ระบบม่านบังแสง",
+			"width": 1,
+			"row": {
+				"4": 13,
+				"5": 13,
+				"6": 6
+			},
+			"col": {
+				"4": 1,
+				"5": 2,
+				"6": 4
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "74xkrl",
+					"type": "Button",
+					"settings": {
+						"caption": "ON",
+						"label": "ปิดม่าน",
+						"color": "#64dd17",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"shactl\",\"on\")",
+						"onInitial": null,
+						"id": "74xkrl"
+					}
+				},
+				{
+					"id": "r3k7ff",
+					"type": "Button",
+					"settings": {
+						"caption": "OFF",
+						"label": "เปิดม่าน",
+						"color": "#d50000",
+						"onClick": "#[\"Device1ESP32Ctrl\"].privateMsg(\"shactl\",\"off\")",
+						"onInitial": null,
+						"id": "r3k7ff"
+					}
+				}
+			]
+		},
+		{
+			"id": "mag16z",
+			"title": "ตั้งค่าความชื้น",
+			"width": 1,
+			"row": {
+				"4": 13,
+				"5": 19,
+				"6": 12
+			},
+			"col": {
+				"4": 2,
+				"5": 2,
+				"6": 2
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "tkhdk4",
+					"type": "Slider",
+					"settings": {
+						"caption": "ความชื้นอากาศต่ำสุด(เปิดระบบ)",
+						"color": "blue",
+						"showvalue": true,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"min_humi\",+value)",
+						"onInitial": null,
+						"id": "tkhdk4"
+					}
+				},
+				{
+					"id": "gfsufx",
+					"type": "Slider",
+					"settings": {
+						"caption": "ความชื้นอากาศสูงสุด(ปิดระบบ)",
+						"color": "blue",
+						"showvalue": true,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"max_humi\",\"\")",
+						"onInitial": null,
+						"id": "gfsufx"
+					}
+				}
+			]
+		},
+		{
+			"id": "x7jnm8",
+			"title": "ตั้งค่าอุณภูมิ",
+			"width": 1,
+			"row": {
+				"4": 19,
+				"5": 19,
+				"6": 12
+			},
+			"col": {
+				"4": 1,
+				"5": 1,
+				"6": 1
+			},
+			"col_width": 1,
+			"widgets": [
+				{
+					"id": "flzzb1",
+					"type": "Slider",
+					"settings": {
+						"caption": "อุณหภูมิต่ำสุด(เปิดฮีตเตอร์)",
+						"color": "red",
+						"showvalue": true,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"min_temp\",+value)",
+						"onInitial": null,
+						"id": "flzzb1"
+					}
+				},
+				{
+					"id": "v80tdj",
+					"type": "Slider",
+					"settings": {
+						"caption": "อุณหภูมิสูงสุด(เปิดพัดลม)",
+						"color": "red",
+						"showvalue": true,
+						"min": 0,
+						"max": 100,
+						"step": 1,
+						"sensitivity": 200,
+						"initialvalue": "0",
+						"autovaluesource": null,
+						"disable": null,
+						"onStart": null,
+						"onSlide": null,
+						"onStop": "#[\"Device1ESP32Ctrl(2)\"].privateMsg(\"max_temp\",+value)",
+						"onInitial": null,
+						"id": "v80tdj"
+					}
+				}
+			]
+		}
+	],
+	"datasources": [],
+	"columns": 16
+}
